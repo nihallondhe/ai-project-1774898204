@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --primary: 79 70 229;
+        --secondary: 99 102 241;
+        --accent: 139 92 246;
+        --background: 249 250 251;
+        --surface: 255 255 255;
+        --text-primary: 17 24 39;
+        --text-secondary: 107 114 128;
+        --border: 229 231 235;
+        --success: 16 185 129;
+        --warning: 245 158 11;
+        --error: 239 68 68;
+    }
+    .dark {
+        --primary: 99 102 241;
+        --secondary: 129 140 248;
+        --accent: 167 139 250;
+        --background: 17 24 39;
+        --surface: 31 41 55;
+        --text-primary: 243 244 246;
+        --text-secondary: 156 163 175;
+        --border: 55 65 81;
+        --success: 16 185 129;
+        --warning: 245 158 11;
+        --error: 239 68 68;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .btn-secondary {
+        @apply px-4 py-2 bg-gray-200 text-gray-800 font-medium rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 transition-colors duration-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600;
+    }
+    .btn-success {
+        @apply px-4 py-2 bg-emerald-500 text-white font-medium rounded-lg hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 transition-colors duration-200;
+    }
+    .btn-danger {
+        @apply px-4 py-2 bg-red-500 text-white font-medium rounded-lg hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-400 transition-colors duration-200;
+    }
+    .card {
+        @apply bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 transition-all duration-300 hover:shadow-md;
+    }
+    .card-header {
+        @apply flex justify-between items-center mb-6 pb-4 border-b border-gray-200 dark:border-gray-700;
+    }
+    .card-title {
+        @apply text-2xl font-bold text-gray-900 dark:text-white;
+    }
+    .card-subtitle {
+        @apply text-lg font-semibold text-gray-700 dark:text-gray-300;
+    }
+    .form-group {
+        @apply mb-5;
+    }
+    .form-label {
+        @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2;
+    }
+    .form-input {
+        @apply w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition duration-200 placeholder-gray-500 dark:placeholder-gray-400;
+    }
+    .form-select {
+        @apply w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition duration-200 appearance-none;
+    }
+    .form-checkbox {
+        @apply h-5 w-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500 dark:focus:ring-indigo-400 dark:border-gray-600 dark:bg-gray-700;
+    }
+    .form-radio {
+        @apply h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500 dark:focus:ring-indigo-400 dark:border-gray-600 dark:bg-gray-700;
+    }
+    .form-error {
+        @apply mt-2 text-sm text-red-600 dark:text-red-400;
+    }
+    .form-help {
+        @apply mt-2 text-sm text-gray-500 dark:text-gray-400;
+    }
+    .table-container {
+        @apply overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm;
+    }
+    .table {
+        @apply min-w-full divide-y divide-gray-200 dark:divide-gray-700;
+    }
+    .table thead {
+        @apply bg-gray-50 dark:bg-gray-800;
+    }
+    .table th {
+        @apply px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider whitespace-nowrap;
+    }
+    .table tbody {
+        @apply bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700;
+    }
+    .table td {
+        @apply px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200;
+    }
+    .table-row-hover {
+        @apply hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors duration-150;
+    }
+    .badge {
+        @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+    }
+    .badge-success {
+        @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300;
+    }
+    .badge-warning {
+        @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300;
+    }
+    .badge-error {
+        @apply bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300;
+    }
+    .badge-info {
+        @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300;
+    }
+    .modal-overlay {
+        @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-40 flex items-center justify-center p-4;
+    }
+    .modal-content {
+        @apply bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden border border-gray-200 dark:border-gray-700;
+    }
+    .stat-card {
+        @apply bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm;
+    }
+    .stat-value {
+        @apply text-3xl font-bold text-gray-900 dark:text-white mb-1;
+    }
+    .stat-label {
+        @apply text-sm font-medium text-gray-600 dark:text-gray-400;
+    }
+    .stat-trend-up {
+        @apply text-emerald-600 dark:text-emerald-400;
+    }
+    .stat-trend-down {
+        @apply text-red-600 dark:text-red-400;
+    }
+    .nav-link {
+        @apply flex items-center px-4 py-3 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200;
+    }
+    .nav-link.active {
+        @apply bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 font-semibold;
+    }
+    .sidebar {
+        @apply fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0;
+    }
+    .sidebar-hidden {
+        @apply -translate-x-full;
+    }
+    .main-content {
+        @apply flex-1 p-6 lg:p-8 overflow-y-auto;
+    }
+    .page-header {
+        @apply flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-6 border-b border-gray-200 dark:border-gray-700;
+    }
+    .page-title {
+        @apply text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-0;
+    }
+    .page-actions {
+        @apply flex flex-wrap gap-3;
+    }
+    .loading-spinner {
+        @apply inline-block h-6 w-6 animate-spin rounded-full border-4 border-solid border-current border-r-transparent motion-reduce:animate-[spin_1.5s_linear_infinite];
+    }
+    .empty-state {
+        @apply text-center py-12 px-4;
+    }
+    .empty-state-icon {
+        @apply mx-auto h-16 w-16 text-gray-400 dark:text-gray-500 mb-4;
+    }
+    .empty-state-title {
+        @apply text-lg font-semibold text-gray-900 dark:text-white mb-2;
+    }
+    .empty-state-description {
+        @apply text-gray-600 dark:text-gray-400 max-w-md mx-auto;
+    }
+}
+
+@layer utilities {
+    .scrollbar-thin {
+        scrollbar-width: thin;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background-color: rgba(156, 163, 175, 0.5);
+        border-radius: 20px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(156, 163, 175, 0.8);
+    }
+    .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+        background-color: rgba(75, 85, 99, 0.5);
+    }
+    .dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(75, 85, 99, 0.8);
+    }
+    .animate-fade-in {
+        animation: fadeIn 0.3s ease-in-out;
+    }
+    .animate-slide-up {
+        animation: slideUp 0.3s ease-out;
+    }
+    .animate-pulse-slow {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
